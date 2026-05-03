@@ -3,6 +3,16 @@
   min-height: 100vh;
   --sidebar-w: 220px;
 }
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: 28px;
+  overflow-y: auto;
+}
 .layout.collapsed { --sidebar-w: 64px; }
 
 .sidebar {
