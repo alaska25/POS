@@ -21,13 +21,12 @@ const InvoiceSchema = new mongoose.Schema({
   createdBy:   { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
 }, { timestamps: true });
 
-InvoiceSchema.pre('save', async function (next) {
+InvoiceSchema.pre('save', async function () {
   if (!this.invoiceNumber) {
     const count = await mongoose.model('Invoice').countDocuments();
     this.invoiceNumber = `INV-${new Date().getFullYear()}-${String(count + 1).padStart(5, '0')}`;
   }
   this.balance = parseFloat((this.grandTotal - this.amountPaid).toFixed(2));
-  next();
 });
 
 module.exports = mongoose.model('Invoice', InvoiceSchema);

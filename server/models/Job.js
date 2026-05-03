@@ -36,7 +36,7 @@ const JobSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 // Auto-generate job number
-JobSchema.pre('save', async function (next) {
+JobSchema.pre('save', async function () {
   if (!this.jobNumber) {
     const count = await mongoose.model('Job').countDocuments();
     this.jobNumber = `JOB-${String(count + 1).padStart(5, '0')}`;
@@ -53,7 +53,6 @@ JobSchema.pre('save', async function (next) {
   this.subtotal   = parseFloat(subtotal.toFixed(2));
   this.taxTotal   = parseFloat(taxTotal.toFixed(2));
   this.grandTotal = parseFloat((subtotal + taxTotal).toFixed(2));
-  next();
 });
 
 module.exports = mongoose.model('Job', JobSchema);

@@ -1,5 +1,8 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next'; // 🎌 1. Import i18n
+import { useTheme } from '../context/ThemeContext'; // 🌙 2. Import Theme
+import { Sun, Moon, Globe } from 'lucide-react'; // 🖼️ 3. Import Icons
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
 import api from '../utils/api';
 import { formatCurrency, formatDateTime } from '../utils/format';

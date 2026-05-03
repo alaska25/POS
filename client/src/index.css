@@ -26,6 +26,16 @@
   --shadow:        0 4px 24px rgba(0,0,0,0.4);
 }
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smooth transition for theme switching */
+body {
+  @apply transition-colors duration-300;
+}
+
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
@@ -141,3 +151,29 @@ tbody tr:last-child { border-bottom: none; }
 .form-group  { margin-bottom: 16px; }
 .divider     { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
 .amount      { font-family: var(--font-mono); font-size: 15px; font-weight: 500; }
+
+@media print {
+  .no-print, .btn, .modal-overlay, .page-header a {
+    display: none !important;
+  }
+  
+  body { background: white !important; padding: 0; margin: 0; }
+  
+  .invoice-grid { 
+    display: block !important; 
+  }
+  
+  .card { 
+    border: none !important; 
+    box-shadow: none !important;
+    margin-bottom: 30px !important;
+  }
+
+  .table-wrap table {
+    border-collapse: collapse;
+  }
+
+  .table-wrap table th {
+    border-bottom: 2px solid #000;
+  }
+}

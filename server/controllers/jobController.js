@@ -1,17 +1,17 @@
 const Job = require('../models/Job');
 
-exports.getJobs = async (req, res) => {
+exports.getJobs = async (req, res, next) => {
   try {
     const { status, customer, page = 1, limit = 20, search } = req.query;
     const query = {};
-    if (status)   query.status   = status;
+    if (status) query.status = status;
     if (customer) query.customer = customer;
-    if (search)   query.$or = [
+    if (search) query.$or = [
       { jobNumber: new RegExp(search, 'i') },
       { vesselName: new RegExp(search, 'i') },
     ];
     const total = await Job.countDocuments(query);
-    const jobs  = await Job.find(query)
+    const jobs = await Job.find(query)
       .populate('customer', 'name company')
       .populate('assignedTo', 'name')
       .sort({ createdAt: -1 })
@@ -21,7 +21,7 @@ exports.getJobs = async (req, res) => {
   } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
 
-exports.getJob = async (req, res) => {
+exports.getJob = async (req, res, next) => {
   try {
     const job = await Job.findById(req.params.id)
       .populate('customer')
@@ -32,25 +32,42 @@ exports.getJob = async (req, res) => {
   } catch (err) { res.status(500).json({ success: false, message: err.message }); }
 };
 
-exports.createJob = async (req, res) => {
+exports.createJob = async (req, res, next) => {
   try {
-    const job = await Job.create({ ...req.body, assignedTo: req.user._id });
+    const data = { ...req.body };
+    if (data.startDate === "") delete data.startDate;
+    if (data.dueDate === "") delete data.dueDate;
+
+    const job = await Job.create({ ...data, assignedTo: req.user._id });
     res.status(201).json({ success: true, data: job });
-  } catch (err) { res.status(400).json({ success: false, message: err.message }); }
+  } catch (err) { 
+    console.error("Job Creation Error:", err.message);
+    res.status(400).json({ success: false, message: err.message }); 
+  }
 };
 
-exports.updateJob = async (req, res) => {
+exports.updateJob = async (req, res, next) => {
   try {
-    if (req.body.status === 'completed') req.body.completedAt = new Date();
-    const job = new Job({ ...req.body, _id: req.params.id });
-    job.isNew = false;
+    const data = { ...req.body };
+    if (data.status === 'completed') data.completedAt = new Date();
+    if (data.startDate === "") delete data.startDate;
+    if (data.dueDate === "") delete data.dueDate;
+
+    // Use findById + save() to trigger the pre-save hooks for totals
+    let job = await Job.findById(req.params.id);
+    if (!job) return res.status(404).json({ success: false, message: 'Job not found' });
+
+    Object.assign(job, data);
     await job.save();
-    const updated = await Job.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
-    res.json({ success: true, data: updated });
-  } catch (err) { res.status(400).json({ success: false, message: err.message }); }
+
+    res.json({ success: true, data: job });
+  } catch (err) { 
+    console.error("Job Update Error:", err.message);
+    res.status(400).json({ success: false, message: err.message }); 
+  }
 };
 
-exports.deleteJob = async (req, res) => {
+exports.deleteJob = async (req, res, next) => {
   try {
     await Job.findByIdAndUpdate(req.params.id, { status: 'cancelled' });
     res.json({ success: true, message: 'Job cancelled' });

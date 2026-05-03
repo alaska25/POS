@@ -1,0 +1,31 @@
+{
+  "translation": {
+    "login_success": "ログインに成功しました",
+    "login_failed": "ログインに失敗しました。メールアドレスまたはパスワードを確認してください。",
+    "dashboard": "ダッシュボード",
+    "revenue": "売上高",
+    "total_jobs": "総案件数",
+    "active_customers": "有効顧客数",
+    "recent_invoices": "最近の請求書",
+    "status_pending": "保留中",
+    "status_paid": "支払い済み",
+    "admin_panel": "管理者コントロールパネル",
+    "total_users": "総ユーザー数",
+    "system_health": "システムの状態",
+    "monthly_revenue": "月間収益",
+     "user_management": "ユーザー管理",
+    "add_staff": "スタッフを追加",
+    "name": "氏名",
+    "role": "役割",
+    "status": "ステータス",
+    "actions": "操作",
+    "register_success": "登録が完了しました",
+    "email_exists": "このメールアドレスは既に登録されています",
+    "dashboard_title": "Shipyard ダッシュボード",
+    "recent_jobs": "最近の案件",
+    "total_revenue": "総売上",
+    "light_mode": "ライトモード",
+    "dark_mode": "ダークモード"
+  }
+}
+

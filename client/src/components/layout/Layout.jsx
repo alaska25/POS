@@ -25,7 +25,7 @@ export default function Layout() {
         <div className="sidebar-header">
           <div className="logo">
             <span className="logo-icon">⚓</span>
-            {!collapsed && <span className="logo-text">SHIPYARD<em>POS</em></span>}
+            {!collapsed && <span className="logo-text">Flow<em>POS</em></span>}
           </div>
           <button className="collapse-btn" onClick={() => setCollapsed(!collapsed)}>
             {collapsed ? '›' : '‹'}

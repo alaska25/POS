@@ -1,4 +1,4 @@
-const jwt = require('jsonwebtoken');
+const jwt  = require('jsonwebtoken');
 const User = require('../models/User');
 
 exports.protect = async (req, res, next) => {
@@ -10,8 +10,10 @@ exports.protect = async (req, res, next) => {
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = await User.findById(decoded.id);
-    if (!req.user) return res.status(401).json({ success: false, message: 'User not found' });
+    const user = await User.findById(decoded.id);
+    if (!user)           return res.status(401).json({ success: false, message: 'User not found' });
+    if (!user.isActive)  return res.status(403).json({ success: false, message: 'Account deactivated' });
+    req.user = user;
     next();
   } catch (err) {
     return res.status(401).json({ success: false, message: 'Token invalid' });

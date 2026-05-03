@@ -57,3 +57,20 @@ exports.updateInvoice = async (req, res) => {
     res.json({ success: true, data: invoice });
   } catch (err) { res.status(400).json({ success: false, message: err.message }); }
 };
+
+exports.deleteInvoice = async (req, res) => {
+  try {
+    const invoice = await Invoice.findById(req.params.id);
+    if (!invoice) return res.status(404).json({ success: false, message: 'Invoice not found' });
+
+    // Optional: Only allow deleting "draft" or "cancelled" invoices
+    if (invoice.status === 'paid') {
+      return res.status(400).json({ success: false, message: 'Cannot delete a paid invoice' });
+    }
+
+    await invoice.deleteOne();
+    res.json({ success: true, message: 'Invoice deleted successfully' });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
