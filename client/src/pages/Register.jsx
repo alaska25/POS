@@ -185,6 +185,7 @@ export default function Register() {
           display: inline-flex;
           align-items: center;
           gap: 6px;
+          margin-top: 10px;
           background: rgba(99,102,241,.15);
           border: 1px solid rgba(99,102,241,.3);
           border-radius: 100px;
@@ -197,10 +198,10 @@ export default function Register() {
         }
         .rg-hero-tag::before {
           content: '';
-          width: 6px; height: 6px;
+          width: 7px; height: 5px;
           border-radius: 50%;
           background: #6366f1;
-          animation: pulse 2s ease-in-out infinite;
+          animation: pulse 1s ease-in-out infinite;
         }
         @keyframes pulse {
           0%,100% { opacity: 1; transform: scale(1); }

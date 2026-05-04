@@ -33,7 +33,7 @@ const queryClient = new QueryClient({
 
 const PrivateRoute = ({ children }) => {
   const { user } = useAuth();
-  return user ? children : <Navigate to="/register" replace />;
+  return user ? children : <Navigate to="/login" replace />;
 };
 
 export default function App() {
